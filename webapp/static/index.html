@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WII Remote Web App</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>WII Remote Web App</h1>
+            <p>Monitor gyroscope data from connected players</p>
+        </header>
+
+        <div class="player-section">
+            <div class="input-group">
+                <label for="playerName">Enter Player Name:</label>
+                <input type="text" id="playerName" placeholder="Enter player name..." maxlength="20">
+                <button id="connectBtn">Connect</button>
+            </div>
+            
+            <div id="connectionStatus" class="status hidden">
+                <span id="statusText">Not connected</span>
+            </div>
+        </div>
+
+        <div id="dataDisplay" class="data-section hidden">
+            <h2>Gyroscope Data</h2>
+            <div class="data-grid">
+                <div class="data-item">
+                    <label>X (Pitch):</label>
+                    <span id="xValue">--</span>
+                </div>
+                <div class="data-item">
+                    <label>Y (Roll):</label>
+                    <span id="yValue">--</span>
+                </div>
+                <div class="data-item">
+                    <label>Z (Yaw):</label>
+                    <span id="zValue">--</span>
+                </div>
+            </div>
+            
+            <div class="timestamp">
+                <label>Last Update:</label>
+                <span id="lastUpdate">--</span>
+            </div>
+
+            <div class="action-buttons">
+                <button id="cursorBtn" class="action-btn">🎯 Open Cursor Mode</button>
+            </div>
+        </div>
+
+        <div class="players-list">
+            <h3>Connected Players</h3>
+            <div id="playersList" class="players-grid">
+                <!-- Players will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cursor Mode Modal -->
+    <div id="cursorModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cursor Mode - <span id="cursorPlayerName">Player</span></h2>
+                <button id="closeCursorBtn" class="close-btn">&times;</button>
+            </div>
+            <div class="cursor-container">
+                <div id="cursor" class="cursor"></div>
+                <div class="cursor-info">
+                    <div class="info-item">
+                        <label>X (Pitch):</label>
+                        <span id="cursorX">0.000</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Y (Roll):</label>
+                        <span id="cursorY">0.000</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Z (Yaw):</label>
+                        <span id="cursorZ">0.000</span>
+                    </div>
+                </div>
+            </div>
+            <div class="cursor-controls">
+                <button id="resetCursorBtn" class="control-btn">Reset Position</button>
+                <button id="toggleSensitivityBtn" class="control-btn">Sensitivity: <span id="sensitivityValue">Medium</span></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html> 
